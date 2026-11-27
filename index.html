@@ -3,195 +3,820 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#db2777">
-<meta name="description" content="Portal Wali Santri - Pantau perkembangan santri.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; frame-ancestors 'none'; script-src 'sha256-mAXZiQJMJbfkDzqpXrRAHbuBG2wISAUgIUrJANXjr5c='; style-src 'self' https://cdnjs.cloudflare.com 'sha256-CnZ5gdIkzLyuHAeXhllSF87CEk3jLsecdf0rtZtv9oI='; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; upgrade-insecure-requests">
-<title>Wali Santri | Portal Orang Tua</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" referrerpolicy="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WaliSantri - Portal Pesantren</title>
+
 <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
 
-:root{--pink:#db2777;--deep:#9d174d;--soft:#fce7f3;--bg:#fff8fc;--ink:#302536;--muted:#887d89;--line:#f1e6ee;--green:#15845e}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.layout{min-height:100vh}.side{position:fixed;inset:0 auto 0 0;width:250px;background:white;border-right:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;z-index:5;overflow:auto}.brand{display:flex;gap:10px;align-items:center;padding:0 8px 24px;font-weight:800;font-size:17px}.logo{background:var(--pink);color:white;border-radius:13px;padding:12px}.mini{display:flex;align-items:center;gap:10px;background:var(--bg);padding:12px;border-radius:13px;margin-bottom:22px}.avatar{width:38px;height:38px;border-radius:12px;background:#f9c5df;color:var(--deep);display:grid;place-items:center;font-weight:bold}.mini small,.user small{display:block;color:var(--muted);margin-top:4px;font-size:11px}.caption{font-size:10px;letter-spacing:1px;color:#aaa;margin:0 8px 10px}.nav{display:grid;gap:4px}.nav button{border:0;background:none;text-align:left;padding:11px;border-radius:10px;color:#716675;font-weight:600}.nav button:hover,.nav button.active{background:var(--soft);color:var(--deep)}.bottom{margin-top:auto;padding-top:20px}.help{background:#fff2f8;padding:13px;border-radius:12px;font-size:12px;line-height:1.5}.main{margin-left:250px}.top{height:76px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:3}.top h1{font-size:19px;margin:4px 0}.muted{color:var(--muted);font-size:11px}.topright{display:flex;align-items:center;gap:18px}.content{max-width:1450px;margin:auto;padding:28px}.page{display:none}.page.active{display:block}.welcome{background:linear-gradient(110deg,#be185d,#ec4899);color:white;border-radius:18px;padding:25px 28px;margin-bottom:24px}.welcome h2{margin:8px 0;font-size:22px}.welcome p{margin:0;color:#fce7f3}.heading{display:flex;justify-content:space-between;align-items:center;margin:22px 0 14px}.heading h2{font-size:17px;margin:0 0 5px}.heading p{margin:0;color:var(--muted);font-size:11px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.card,.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:0 8px 25px #64234508}.card small{color:var(--muted)}.number{font-size:25px;font-weight:800;margin:10px 0 6px}.positive{color:var(--green);font-size:10px}.cols{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-top:15px}.panel h3{font-size:14px;margin:0 0 6px}.panel>p{color:var(--muted);font-size:11px}.bar{height:7px;background:#f9e6f0;border-radius:8px;overflow:hidden;margin:12px 0}.bar span{display:block;height:100%;background:var(--pink)}.rows{display:grid;gap:12px}.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:10px 0;font-size:12px}.row:last-child{border:0}.pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#e8f7ef;color:var(--green);font-size:10px;font-weight:bold}.intro{display:flex;justify-content:space-between;align-items:center;margin:0 0 20px}.intro h2{margin:5px 0;font-size:21px}.btn{border:0;background:var(--pink);color:white;padding:10px 14px;border-radius:9px;font-weight:bold;font-size:11px}.btn.secondary{background:#fff0f7;color:var(--deep);border:1px solid #f8c9df}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:540px;text-align:left}th,td{padding:12px;border-bottom:1px solid var(--line);font-size:11px}th{color:#988d99;background:#fffafd;font-size:10px}td{color:#615765}.fieldgrid{display:grid;grid-template-columns:repeat(3,1fr)}.field{padding:15px;border-bottom:1px solid var(--line)}.field small{display:block;color:var(--muted);margin-bottom:7px}.field strong{font-size:12px}.schedule{display:grid;gap:0}.schedule .row{align-items:center}.announcement,.achievement{padding:17px;border:1px solid var(--line);border-radius:14px;background:white}.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.announcement h3,.achievement h3{margin:0 0 8px;font-size:13px}.announcement p,.achievement p{color:var(--muted);font-size:11px;line-height:1.6}.announcement small,.achievement small{color:var(--pink);font-size:10px}.form{display:grid;gap:12px;max-width:650px}.form label{display:grid;gap:6px;font-weight:bold;font-size:11px}.form input,.form select,.form textarea,.filter{border:1px solid #eadfe7;border-radius:9px;padding:11px;background:white;width:100%;color:var(--ink)}.toast{position:fixed;right:20px;bottom:20px;background:#302536;color:white;padding:13px 17px;border-radius:10px;z-index:20;box-shadow:0 8px 30px #0002}.modal{position:fixed;inset:0;background:#21101b88;display:none;place-items:center;z-index:30;padding:20px}.modal.show{display:grid}.modalbox{background:white;border-radius:16px;padding:22px;max-width:430px;width:100%}.modalbox h3{margin-top:0}.hamb{display:none;border:1px solid var(--line);background:white;border-radius:9px;padding:8px}
-@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}.cards3{grid-template-columns:repeat(2,1fr)}.content{padding:22px}}
-@media(max-width:700px){.side{transform:translateX(-105%);transition:.2s;box-shadow:10px 0 35px #0001}.side.open{transform:none}.main{margin:0}.hamb{display:block}.top{padding:0 14px;height:68px}.topright .date,.topright .username{display:none}.content{padding:16px}.welcome{padding:21px}.welcome h2{font-size:18px}.grid{gap:9px}.card{padding:13px}.number{font-size:21px}.cols{grid-template-columns:1fr}.cards3{grid-template-columns:1fr}.fieldgrid{grid-template-columns:repeat(2,1fr)}.intro{gap:8px;align-items:flex-start}.footer{display:grid;gap:8px}}
-@media print{.side,.top,.btn{display:none!important}.main{margin:0}.content{padding:0}.page{display:none!important}.page.active{display:block!important}}
+body {
+    background: #f4f7f5;
+    color: #24352d;
+}
 
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background: white;
+    position: fixed;
+    padding: 25px 18px;
+    border-right: 1px solid #e5ece7;
+    overflow-y: auto;
+}
+
+.logo {
+    color: #147a58;
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.logo small {
+    display: block;
+    font-size: 10px;
+    color: #999;
+    letter-spacing: 2px;
+    margin-top: 5px;
+}
+
+.profile {
+    background: #edf7f0;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+.profile b {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.profile small {
+    color: #777;
+}
+
+.menu-title {
+    color: #999;
+    font-size: 11px;
+    margin: 20px 10px 10px;
+}
+
+.menu button {
+    width: 100%;
+    padding: 13px;
+    margin: 3px 0;
+    border: none;
+    background: transparent;
+    text-align: left;
+    border-radius: 8px;
+    cursor: pointer;
+    color: #607067;
+    font-size: 13px;
+}
+
+.menu button:hover,
+.menu button.active {
+    background: #e7f4eb;
+    color: #147a58;
+    font-weight: bold;
+}
+
+.main {
+    margin-left: 250px;
+    padding: 25px;
+}
+
+.topbar {
+    background: white;
+    padding: 18px 22px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.topbar small {
+    color: #888;
+}
+
+.welcome {
+    background: linear-gradient(120deg,#176e50,#26976c);
+    color: white;
+    padding: 30px;
+    border-radius: 13px;
+    margin-bottom: 25px;
+}
+
+.welcome h1 {
+    margin-bottom: 10px;
+    font-size: 24px;
+}
+
+.welcome p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #e1f2e8;
+}
+
+.heading {
+    margin: 25px 0 15px;
+}
+
+.heading h2 {
+    font-size: 19px;
+}
+
+.heading p {
+    color: #999;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 15px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 11px;
+    box-shadow: 0 3px 12px #00000008;
+}
+
+.card h3 {
+    font-size: 13px;
+    color: #777;
+    margin-bottom: 15px;
+}
+
+.card h2 {
+    font-size: 25px;
+    color: #147a58;
+}
+
+.card p {
+    font-size: 11px;
+    color: #999;
+    margin-top: 8px;
+}
+
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+}
+
+.panel {
+    background: white;
+    padding: 22px;
+    border-radius: 11px;
+    margin-bottom: 18px;
+}
+
+.panel h3 {
+    color: #176e50;
+    margin-bottom: 18px;
+    font-size: 16px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 20px;
+}
+
+.info-item small {
+    color: #999;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.info-item b {
+    font-size: 13px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    min-width: 450px;
+}
+
+th {
+    background: #176e50;
+    color: white;
+    padding: 13px;
+    text-align: left;
+    font-size: 12px;
+}
+
+td {
+    padding: 13px;
+    border-bottom: 1px solid #eee;
+    font-size: 12px;
+}
+
+tr:nth-child(even) {
+    background: #f5faf6;
+}
+
+.status {
+    color: #168153;
+    font-weight: bold;
+}
+
+.badge {
+    background: #e4f5e9;
+    color: #168153;
+    padding: 5px 9px;
+    border-radius: 15px;
+    font-size: 11px;
+}
+
+.announcement {
+    background: #f5faf6;
+    border-left: 4px solid #168153;
+    padding: 17px;
+    margin-bottom: 13px;
+    border-radius: 5px;
+}
+
+.announcement h4 {
+    margin-bottom: 8px;
+    color: #176e50;
+}
+
+.announcement p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #777;
+}
+
+.btn {
+    background: #176e50;
+    color: white;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #10543c;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 15px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+}
+
+label {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+footer {
+    margin-top: 40px;
+    padding: 20px;
+    text-align: center;
+    color: #999;
+    font-size: 11px;
+}
+
+.mobile-menu {
+    display: none;
+    border: none;
+    background: transparent;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+@media(max-width:900px) {
+    .cards {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:650px) {
+    .sidebar {
+        display: none;
+        z-index: 10;
+        width: 250px;
+        box-shadow: 5px 0 20px #0002;
+    }
+
+    .sidebar.open {
+        display: block;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 15px;
+    }
+
+    .mobile-menu {
+        display: block;
+    }
+
+    .topbar {
+        gap: 12px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome h1 {
+        font-size: 19px;
+    }
+
+    .table-wrapper {
+        overflow-x: auto;
+    }
+}
 </style>
 </head>
+
 <body>
 
-<div class="layout">
-<aside class="side" id="side">
-  <div class="brand"><span class="logo">WS</span><span>Wali Santri<small class="muted">Portal Orang Tua</small></span></div>
-  <div class="mini"><div class="avatar">AF</div><div><b>Ahmad Fauzan</b><small>Santri · XI IPA 1</small></div></div>
-  <p class="caption">MENU UTAMA</p>
-  <nav class="nav">
-    <button class="active" data-page="dashboard">⌂ Dashboard</button>
-    <button data-page="profil">♙ Profil Santri</button>
-    <button data-page="absensi">◷ Absensi</button>
-    <button data-page="akademik">▤ Nilai Akademik</button>
-    <button data-page="kegiatan">▦ Kegiatan</button>
-    <button data-page="keuangan">Rp Keuangan</button>
-    <button data-page="pengumuman">♧ Pengumuman</button>
-    <button data-page="konsultasi">☏ Konsultasi</button>
-    <button data-page="prestasi">★ Prestasi</button>
-    <button data-page="pelanggaran">⚑ Pelanggaran</button>
-  </nav>
-  <div class="bottom"><div class="help"><b>Butuh bantuan?</b><p>Hubungi bagian administrasi pesantren.</p></div><button data-action="logout" class="nav">⇥ Keluar</button></div>
+<aside class="sidebar" id="sidebar">
+
+    <div class="logo">
+        WaliSantri
+        <small>PORTAL PESANTREN</small>
+    </div>
+
+    <div class="profile">
+        <b>Ahmad Fauzan</b>
+        <small>Santri · Kelas XI</small>
+    </div>
+
+    <div class="menu">
+        <p class="menu-title">MENU UTAMA</p>
+
+        <button class="active" onclick="buka('dashboard',this)">⌂ Dashboard</button>
+        <button onclick="buka('profil',this)">♙ Profil Santri</button>
+        <button onclick="buka('absensi',this)">▦ Kehadiran</button>
+        <button onclick="buka('akademik',this)">▤ Akademik</button>
+        <button onclick="buka('jadwal',this)">◷ Jadwal Kegiatan</button>
+        <button onclick="buka('keuangan',this)">＄ Keuangan</button>
+        <button onclick="buka('pengumuman',this)">♧ Pengumuman</button>
+        <button onclick="buka('konsultasi',this)">✉ Konsultasi</button>
+        <button onclick="buka('prestasi',this)">✧ Prestasi</button>
+    </div>
+
 </aside>
 
 <main class="main">
-<header class="top">
-  <div style="display:flex;align-items:center;gap:12px">
-    <button class="hamb" id="hamb">☰</button>
-    <div><small class="muted">PESANTREN MODERN AL-IKHLAS</small><h1 id="title">Dashboard</h1></div>
-  </div>
-  <div class="topright"><span class="muted date" id="date"></span><button class="btn secondary" id="notify">♧ Notifikasi</button><button class="btn secondary" id="account">NW</button></div>
-</header>
 
-<div class="content">
+    <header class="topbar">
+        <button class="mobile-menu" onclick="toggleMenu()">☰</button>
+        <div>
+            <b>Portal Wali Santri</b>
+            <br>
+            <small>Pesantren Modern Al-Ikhlas</small>
+        </div>
+        <div>👤 Wali Santri</div>
+    </header>
 
-<section class="page active" id="page-dashboard">
-  <div class="welcome"><small>ASSALAMUALAIKUM, BUNDA 👋</small><h2>Selamat datang di Wali Santri</h2><p>Pantau perkembangan Ahmad Fauzan dengan mudah dari mana saja.</p></div>
-  <div class="heading"><div><h2>Ringkasan Santri</h2><p>Informasi terbaru perkembangan putra Anda.</p></div><span class="pill">● Santri Aktif</span></div>
-  <div class="grid">
-    <div class="card"><small>Kehadiran bulan ini</small><div class="number">96%</div><div class="bar"><span style="width:96%"></span></div><span class="positive">+2,5% dari bulan lalu</span></div>
-    <div class="card"><small>Rata-rata nilai</small><div class="number">88,4</div><div class="bar"><span style="width:88%"></span></div><span class="positive">● Sangat baik</span></div>
-    <div class="card"><small>Status keuangan</small><div class="number">Lunas</div><p class="muted">Pembayaran November 2026</p><span class="positive">Tidak ada tunggakan</span></div>
-    <div class="card"><small>Poin prestasi</small><div class="number">+120</div><p class="muted">5 pencapaian tercatat</p><span class="positive">Terus pertahankan!</span></div>
-  </div>
-  <div class="cols">
-    <div class="panel"><h3>Grafik perkembangan nilai</h3><p>Rata-rata nilai per semester</p><div class="rows" style="margin-top:18px">
-      <div class="row"><span>Januari</span><b>78</b></div><div class="bar"><span style="width:78%"></span></div>
-      <div class="row"><span>Februari</span><b>82</b></div><div class="bar"><span style="width:82%"></span></div>
-      <div class="row"><span>Maret</span><b>84</b></div><div class="bar"><span style="width:84%"></span></div>
-      <div class="row"><span>April</span><b>86</b></div><div class="bar"><span style="width:86%"></span></div>
-      <div class="row"><span>Mei</span><b>88</b></div><div class="bar"><span style="width:88%"></span></div>
-    </div></div>
-    <div class="panel"><h3>Profil singkat</h3><p>Data santri terdaftar</p><div class="row"><b>Ahmad Fauzan</b><span class="pill">Aktif</span></div><div class="row"><span>NIS</span><b>2026001</b></div><div class="row"><span>Kelas</span><b>XI IPA 1</b></div><div class="row"><span>Asrama</span><b>Putra A-12</b></div><div class="row"><span>Wali kelas</span><b>Ust. Rahman</b></div><button class="btn secondary" data-page="profil">Lihat profil →</button></div>
-  </div>
-  <div class="cols">
-    <div class="panel"><h3>Aktivitas terbaru</h3><div id="recent" class="rows"></div></div>
-    <div class="panel"><h3>Pengumuman terbaru</h3><div id="miniNotices"></div><button class="btn secondary" data-page="pengumuman">Semua pengumuman →</button></div>
-  </div>
-</section>
+    <!-- DASHBOARD -->
 
-<section class="page" id="page-profil">
-  <div class="intro"><div><small class="muted">DATA SANTRI</small><h2>Profil Santri</h2><p class="muted">Identitas dan informasi pribadi santri.</p></div><button class="btn" id="printProfile">Cetak Profil</button></div>
-  <div class="panel"><div class="welcome"><h2>Ahmad Fauzan</h2><p>NIS 2026001 · XI IPA 1 · Santri Aktif</p></div><div class="fieldgrid" id="profileGrid"></div></div>
-</section>
+    <section id="dashboard" class="section active">
 
-<section class="page" id="page-absensi">
-  <div class="intro"><div><small class="muted">REKAP KEHADIRAN</small><h2>Absensi Santri</h2><p class="muted">Pantau riwayat kehadiran santri.</p></div><button class="btn" id="downloadAttendance">Unduh CSV ↓</button></div>
-  <div class="grid">
-    <div class="card"><small>Hadir</small><div class="number">24</div><small>Hari</small></div>
-    <div class="card"><small>Izin</small><div class="number">1</div><small>Hari</small></div>
-    <div class="card"><small>Sakit</small><div class="number">1</div><small>Hari</small></div>
-    <div class="card"><small>Alfa</small><div class="number">0</div><small>Hari</small></div>
-  </div>
-  <div class="panel" style="margin-top:15px"><div class="heading"><div><h2>Riwayat Kehadiran</h2><p>November 2026</p></div><select class="filter" id="attendanceFilter" style="max-width:150px"><option>Semua</option><option>Hadir</option><option>Izin</option><option>Sakit</option><option>Alfa</option></select></div><div class="tablewrap" id="attendanceTable"></div></div>
-</section>
+        <div class="welcome">
+            <h1>Assalamu'alaikum, Wali Santri!</h1>
+            <p>
+                Selamat datang di WaliSantri.
+                Pantau perkembangan pendidikan,
+                kegiatan, dan keseharian putra Anda.
+            </p>
+        </div>
 
-<section class="page" id="page-akademik">
-  <div class="intro"><div><small class="muted">HASIL BELAJAR</small><h2>Nilai Akademik</h2><p class="muted">Hasil evaluasi belajar semester ganjil.</p></div><button class="btn" id="downloadGrades">Unduh Nilai ↓</button></div>
-  <div class="grid"><div class="card"><small>Rata-rata</small><div class="number">88,4</div></div><div class="card"><small>Nilai tertinggi</small><div class="number">95</div></div><div class="card"><small>Mata pelajaran</small><div class="number">8</div></div><div class="card"><small>Predikat</small><div class="number">A</div></div></div>
-  <div class="panel" style="margin-top:15px"><h3>Daftar nilai pelajaran</h3><p>Semester ganjil 2026/2027</p><div class="tablewrap" id="gradeTable"></div></div>
-</section>
+        <div class="heading">
+            <h2>Dashboard Informasi</h2>
+            <p>Ringkasan perkembangan santri</p>
+        </div>
 
-<section class="page" id="page-kegiatan">
-  <div class="intro"><div><small class="muted">AGENDA HARIAN</small><h2>Jadwal Kegiatan</h2><p class="muted">Jadwal sekolah, mengaji, dan asrama.</p></div></div>
-  <div class="panel"><h3>Jadwal harian santri</h3><p>Senin – Sabtu</p><div class="schedule" id="scheduleList"></div></div>
-</section>
+        <div class="cards">
 
-<section class="page" id="page-keuangan">
-  <div class="intro"><div><small class="muted">ADMINISTRASI</small><h2>Keuangan</h2><p class="muted">Tagihan dan riwayat pembayaran santri.</p></div><button class="btn" id="downloadPayments">Unduh Riwayat ↓</button></div>
-  <div class="welcome"><small>TOTAL TAGIHAN BULAN INI</small><h2>Rp 850.000</h2><p>November 2026 · Sudah dibayar ✓</p></div>
-  <div class="panel"><h3>Riwayat pembayaran</h3><p>Transaksi administrasi santri</p><div class="tablewrap" id="paymentTable"></div></div>
-</section>
+            <div class="card">
+                <h3>👤 Profil Santri</h3>
+                <h2>Ahmad</h2>
+                <p>Kelas XI IPA 1</p>
+            </div>
 
-<section class="page" id="page-pengumuman">
-  <div class="intro"><div><small class="muted">INFORMASI RESMI</small><h2>Pengumuman</h2><p class="muted">Informasi terbaru dari pesantren.</p></div></div>
-  <div class="cards3" id="noticeCards"></div>
-</section>
+            <div class="card">
+                <h3>📋 Kehadiran</h3>
+                <h2>95%</h2>
+                <p>Status kehadiran</p>
+            </div>
 
-<section class="page" id="page-konsultasi">
-  <div class="intro"><div><small class="muted">PUSAT BANTUAN</small><h2>Konsultasi</h2><p class="muted">Kirim pertanyaan kepada pengurus pesantren.</p></div></div>
-  <div class="cols">
-    <div class="panel"><h3>Kirim pesan</h3><p>Form konsultasi wali santri.</p>
-      <form class="form" id="consultForm">
-        <label>Topik konsultasi<select name="topic" required><option value="">Pilih topik</option><option>Akademik</option><option>Perizinan</option><option>Keuangan</option><option>Kesehatan</option><option>Lainnya</option></select></label>
-        <label>Subjek<input name="subject" maxlength="90" required placeholder="Subjek pesan"></label>
-        <label>Isi pesan<textarea name="message" maxlength="1000" rows="5" required placeholder="Tuliskan pesan Anda..."></textarea></label>
-        <button class="btn" type="submit">Kirim Pesan →</button>
-      </form>
-    </div>
-    <div class="panel"><h3>Riwayat konsultasi</h3><p class="muted">Pesan yang tersimpan pada perangkat ini.</p><div id="messages"></div></div>
-  </div>
-</section>
+            <div class="card">
+                <h3>📚 Nilai Akademik</h3>
+                <h2>88,4</h2>
+                <p>Rata-rata nilai</p>
+            </div>
 
-<section class="page" id="page-prestasi">
-  <div class="intro"><div><small class="muted">PENCAPAIAN SANTRI</small><h2>Prestasi</h2><p class="muted">Penghargaan dan pencapaian Ahmad Fauzan.</p></div></div>
-  <div class="cards3" id="awardCards"></div>
-</section>
+            <div class="card">
+                <h3>💰 Keuangan</h3>
+                <h2>Lunas</h2>
+                <p>Tagihan November</p>
+            </div>
 
-<section class="page" id="page-pelanggaran">
-  <div class="intro"><div><small class="muted">PEMBINAAN KARAKTER</small><h2>Pelanggaran & Pembinaan</h2><p class="muted">Catatan kedisiplinan santri.</p></div></div>
-  <div class="panel"><span class="pill">Tidak ada kasus berat</span><div class="row"><b>12 September 2026</b><span>Terlambat kembali ke asrama 10 menit</span></div><div class="row"><span>Tindak lanjut</span><b>Pembinaan dan pengingat tata tertib</b></div><div class="row"><span>Status</span><b class="positive">Selesai</b></div></div>
-</section>
+        </div>
 
-<footer class="footer"><span>© 2026 Wali Santri · Pesantren Modern Al-Ikhlas</span><span>Portal Informasi Wali Santri</span></footer>
-</div>
+        <div class="heading">
+            <h2>Informasi Terbaru</h2>
+        </div>
+
+        <div class="panel">
+            <h3>📢 Pengumuman Pesantren</h3>
+            <p>
+                Jadwal kunjungan wali santri dilaksanakan
+                pada Ahad minggu kedua bulan Desember.
+            </p>
+        </div>
+
+        <div class="panel">
+            <h3>✨ Aktivitas Santri</h3>
+            <p>Ahmad mengikuti kegiatan tahfiz dan sekolah dengan baik.</p>
+        </div>
+
+    </section>
+
+    <!-- PROFIL -->
+
+    <section id="profil" class="section">
+
+        <div class="heading">
+            <h2>Profil Santri</h2>
+            <p>Informasi lengkap identitas santri</p>
+        </div>
+
+        <div class="panel">
+            <h3>Data Pribadi</h3>
+
+            <div class="info-grid">
+
+                <div class="info-item">
+                    <small>Nama Lengkap</small>
+                    <b>Ahmad Fauzan</b>
+                </div>
+
+                <div class="info-item">
+                    <small>NIS</small>
+                    <b>2026001</b>
+                </div>
+
+                <div class="info-item">
+                    <small>Tempat, Tanggal Lahir</small>
+                    <b>Aceh, 12 Mei 2009</b>
+                </div>
+
+                <div class="info-item">
+                    <small>Kelas</small>
+                    <b>XI IPA 1</b>
+                </div>
+
+                <div class="info-item">
+                    <small>Asrama</small>
+                    <b>Asrama Putra A-12</b>
+                </div>
+
+                <div class="info-item">
+                    <small>Nama Pesantren</small>
+                    <b>Pesantren Modern Al-Ikhlas</b>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ABSENSI -->
+
+    <section id="absensi" class="section">
+
+        <div class="heading">
+            <h2>Data Kehadiran</h2>
+            <p>Riwayat kehadiran santri</p>
+        </div>
+
+        <div class="panel table-wrapper">
+
+            <table>
+                <tr>
+                    <th>Tanggal</th>
+                    <th>Kegiatan</th>
+                    <th>Status</th>
+                </tr>
+
+                <tr>
+                    <td>27 November 2026</td>
+                    <td>Sekolah</td>
+                    <td><span class="badge">Hadir</span></td>
+                </tr>
+
+                <tr>
+                    <td>26 November 2026</td>
+                    <td>Sekolah</td>
+                    <td><span class="badge">Hadir</span></td>
+                </tr>
+
+                <tr>
+                    <td>25 November 2026</td>
+                    <td>Sekolah</td>
+                    <td><span class="badge">Hadir</span></td>
+                </tr>
+
+                <tr>
+                    <td>23 November 2026</td>
+                    <td>Sekolah</td>
+                    <td> <span style="color:#c68a38">Izin</span> </td>
+                </tr>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- AKADEMIK -->
+
+    <section id="akademik" class="section">
+
+        <div class="heading">
+            <h2>Nilai Akademik</h2>
+            <p>Hasil belajar semester ganjil</p>
+        </div>
+
+        <div class="panel table-wrapper">
+            <table>
+                <tr>
+                    <th>Mata Pelajaran</th>
+                    <th>Nilai</th>
+                    <th>Predikat</th>
+                </tr>
+
+                <tr>
+                    <td>Matematika</td>
+                    <td>90</td>
+                    <td>A</td>
+                </tr>
+
+                <tr>
+                    <td>Bahasa Arab</td>
+                    <td>88</td>
+                    <td>A</td>
+                </tr>
+
+                <tr>
+                    <td>Bahasa Inggris</td>
+                    <td>85</td>
+                    <td>B</td>
+                </tr>
+
+                <tr>
+                    <td>Al-Qur'an Hadits</td>
+                    <td>92</td>
+                    <td>A</td>
+                </tr>
+
+                <tr>
+                    <td>Fiqih</td>
+                    <td>87</td>
+                    <td>A</td>
+                </tr>
+            </table>
+        </div>
+
+    </section>
+
+    <!-- JADWAL -->
+
+    <section id="jadwal" class="section">
+
+        <div class="heading">
+            <h2>Jadwal Kegiatan Santri</h2>
+            <p>Aktivitas harian pesantren</p>
+        </div>
+
+        <div class="panel table-wrapper">
+            <table>
+                <tr>
+                    <th>Waktu</th>
+                    <th>Kegiatan</th>
+                </tr>
+
+                <tr><td>04.30</td><td>Salat Subuh</td></tr>
+                <tr><td>05.00</td><td>Mengaji Al-Qur'an</td></tr>
+                <tr><td>07.00</td><td>Kegiatan Sekolah</td></tr>
+                <tr><td>12.30</td><td>Salat Zuhur dan Makan</td></tr>
+                <tr><td>13.30</td><td>Istirahat</td></tr>
+                <tr><td>16.00</td><td>Kegiatan Asrama</td></tr>
+                <tr><td>19.00</td><td>Belajar Malam</td></tr>
+            </table>
+        </div>
+
+    </section>
+
+    <!-- KEUANGAN -->
+
+    <section id="keuangan" class="section">
+
+        <div class="heading">
+            <h2>Informasi Keuangan</h2>
+            <p>Tagihan dan riwayat pembayaran</p>
+        </div>
+
+        <div class="panel">
+            <h3>Status Pembayaran</h3>
+            <h2 style="color:#168153">✓ LUNAS</h2>
+            <p>Tagihan bulan November 2026 telah lunas.</p>
+        </div>
+
+        <div class="panel table-wrapper">
+            <table>
+                <tr>
+                    <th>Jenis Pembayaran</th>
+                    <th>Periode</th>
+                    <th>Jumlah</th>
+                    <th>Status</th>
+                </tr>
+
+                <tr>
+                    <td>SPP</td>
+                    <td>November 2026</td>
+                    <td>Rp750.000</td>
+                    <td>Lunas</td>
+                </tr>
+
+                <tr>
+                    <td>SPP</td>
+                    <td>Oktober 2026</td>
+                    <td>Rp750.000</td>
+                    <td>Lunas</td>
+                </tr>
+            </table>
+        </div>
+
+    </section>
+
+    <!-- PENGUMUMAN -->
+
+    <section id="pengumuman" class="section">
+
+        <div class="heading">
+            <h2>Pengumuman Pesantren</h2>
+            <p>Informasi resmi pesantren</p>
+        </div>
+
+        <div class="announcement">
+            <h4>📢 Jadwal Kunjungan</h4>
+            <p>
+                Kunjungan wali santri dilaksanakan
+                pada Ahad minggu kedua bulan Desember.
+            </p>
+        </div>
+
+        <div class="announcement">
+            <h4>📢 Kegiatan Muhadharah</h4>
+            <p>
+                Seluruh santri mengikuti kegiatan
+                muhadharah setiap Jumat malam.
+            </p>
+        </div>
+
+        <div class="announcement">
+            <h4>📢 Informasi Libur</h4>
+            <p>
+                Jadwal libur semester akan diumumkan
+                melalui pihak pesantren.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- KONSULTASI -->
+
+    <section id="konsultasi" class="section">
+
+        <div class="heading">
+            <h2>Konsultasi Wali Santri</h2>
+            <p>Hubungi pihak pesantren</p>
+        </div>
+
+        <div class="panel">
+            <form id="formKonsultasi">
+
+                <label>Nama Wali Santri</label>
+                <input type="text" placeholder="Masukkan nama" required>
+
+                <label>Topik Konsultasi</label>
+                <select required>
+                    <option value="">Pilih topik</option>
+                    <option>Akademik</option>
+                    <option>Absensi</option>
+                    <option>Keuangan</option>
+                    <option>Perizinan</option>
+                    <option>Lainnya</option>
+                </select>
+
+                <label>Pesan</label>
+                <textarea rows="5" placeholder="Tuliskan pesan Anda..." required></textarea>
+
+                <button class="btn" type="submit">Kirim Pesan</button>
+
+            </form>
+        </div>
+
+    </section>
+
+    <!-- PRESTASI -->
+
+    <section id="prestasi" class="section">
+
+        <div class="heading">
+            <h2>Prestasi dan Pembinaan</h2>
+            <p>Perkembangan karakter santri</p>
+        </div>
+
+        <div class="panel">
+            <h3>🏆 Prestasi</h3>
+            <p>Ahmad berhasil mencapai target hafalan Al-Qur'an pekanan.</p>
+        </div>
+
+        <div class="panel">
+            <h3>✨ Catatan Pembinaan</h3>
+            <p>Santri mendapatkan arahan untuk meningkatkan kedisiplinan waktu.</p>
+        </div>
+
+    </section>
+
+    <footer>
+        © 2026 WaliSantri
+        <br>
+        Sistem Informasi Pesantren Modern
+    </footer>
+
 </main>
-</div>
-
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modalbox"><h3 id="modalTitle">Informasi</h3><p id="modalText" class="muted"></p><button class="btn" id="closeModal">Tutup</button></div></div>
 
 <script>
-'use strict';
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const attendance=[['27 Nov 2026','Sekolah pagi','07.00','Hadir','Tepat waktu'],['26 Nov 2026','Tahfiz','19.30','Hadir','Setoran 2 halaman'],['25 Nov 2026','Sekolah pagi','07.00','Hadir','Tepat waktu'],['24 Nov 2026','Sekolah pagi','07.00','Izin','Keperluan keluarga'],['23 Nov 2026','Kegiatan asrama','16.00','Hadir','Mengikuti kegiatan'],['22 Nov 2026','Sekolah pagi','07.00','Sakit','Istirahat di klinik'],['21 Nov 2026','Sekolah pagi','07.00','Hadir','Tepat waktu']];
-const grades=[['Al-Qur’an Hadis',90,92,91],['Akidah Akhlak',88,90,89],['Fikih',87,91,89],['Bahasa Arab',94,96,95],['Matematika',86,88,87],['Bahasa Indonesia',89,90,90],['Bahasa Inggris',84,88,86],['Biologi',88,90,89]];
-const schedule=[['04.00–04.45','Qiyamul lail','Asrama'],['04.45–05.30','Salat Subuh berjamaah','Masjid'],['05.30–06.15','Tahfiz Al-Qur’an','Masjid'],['07.00–12.00','Belajar mengajar','Ruang kelas'],['12.00–13.00','Salat Zuhur & makan','Masjid / aula'],['13.00–15.00','Belajar dan praktik','Ruang kelas'],['16.00–17.00','Olahraga dan kebersihan','Lapangan'],['18.30–19.30','Salat Magrib & kajian','Masjid'],['19.30–20.30','Belajar malam','Ruang belajar']];
-const payments=[['05 Nov 2026','SPP November','Rp 650.000','Lunas'],['05 Nov 2026','Makan & asrama','Rp 200.000','Lunas'],['05 Okt 2026','SPP Oktober','Rp 650.000','Lunas'],['05 Okt 2026','Makan & asrama','Rp 200.000','Lunas']];
-const notices=[['Ujian Akhir Semester','Ujian akhir semester ganjil dimulai 7 Desember 2026. Mohon bantu persiapan belajar dan jaga kesehatan santri.','24 Nov 2026'],['Kunjungan Wali Santri','Kunjungan wali santri dilaksanakan Ahad, 6 Desember 2026 pukul 09.00–15.00 WIB.','22 Nov 2026'],['Libur Semester','Informasi jadwal kepulangan dan kembali ke pesantren akan disampaikan melalui pengumuman resmi.','20 Nov 2026']];
-const awards=[['Juara 2 Lomba Tahfiz','Tingkat antar kelas','3 Nov 2026'],['Siswa Teladan','Penghargaan kedisiplinan Oktober','31 Okt 2026'],['Finalis Olimpiade Sains','Seleksi internal bidang Biologi','18 Okt 2026'],['Setoran Hafalan 5 Juz','Program tahfiz semester ganjil','10 Okt 2026']];
-const profile=[['Nama lengkap','Ahmad Fauzan'],['NIS','2026001'],['Tempat, tanggal lahir','Medan, 14 Februari 2010'],['Jenis kelamin','Laki-laki'],['Kelas','XI IPA 1'],['Asrama','Putra A-12'],['Nama ayah','Muhammad Ridwan'],['Nama ibu','Nur Wahyuni'],['Wali kelas','Ust. Rahman'],['Tahun masuk','2024'],['Status','Aktif'],['Pesantren','Pesantren Modern Al-Ikhlas']];
-let messages=[];try{messages=JSON.parse(localStorage.getItem('ws-messages')||'[]');if(!Array.isArray(messages))messages=[]}catch{messages=[]}
-function el(tag,txt,cls){const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n}
-function toast(msg){const n=el('div',msg,'toast');document.body.append(n);setTimeout(()=>n.remove(),3200)}
-function modal(title,msg){$('#modalTitle').textContent=title;$('#modalText').textContent=msg;$('#modal').classList.add('show')}
-function closeModal(){$('#modal').classList.remove('show')}
-function table(id,heads,rows){const root=$(id);root.replaceChildren();const t=el('table'),thead=el('thead'),hr=el('tr');heads.forEach(h=>hr.append(el('th',h)));thead.append(hr);const body=el('tbody');rows.forEach(row=>{const tr=el('tr');row.forEach(v=>tr.append(el('td',String(v))));body.append(tr)});t.append(thead,body);root.append(t)}
-function render(){
-table('#attendanceTable',['Tanggal','Kegiatan','Waktu','Status','Keterangan'],attendance);
-table('#gradeTable',['Mata pelajaran','Tugas','Ujian','Nilai akhir'],grades);
-table('#paymentTable',['Tanggal','Keterangan','Nominal','Status'],payments);
-const p=$('#profileGrid');profile.forEach(x=>{const d=el('div',undefined,'field');d.append(el('small',x[0]),el('strong',x[1]));p.append(d)});
-schedule.forEach(x=>{const d=el('div',undefined,'row');d.append(el('strong',x[0]),el('span',x[1]),el('small',x[2]));$('#scheduleList').append(d)});
-notices.forEach(x=>{const d=el('article',undefined,'announcement');d.append(el('h3',x[0]),el('p',x[1]),el('small',x[2]));$('#noticeCards').append(d);const r=el('div',undefined,'row');r.append(el('strong',x[0]),el('small',x[2]));$('#miniNotices').append(r)});
-awards.forEach(x=>{const d=el('article',undefined,'achievement');d.append(el('h3','★ '+x[0]),el('p',x[1]),el('small',x[2]));$('#awardCards').append(d)});
-attendance.slice(0,3).forEach(x=>{const d=el('div',undefined,'row');d.append(el('strong',x[1]),el('span',x[3]+' · '+x[0]));$('#recent').append(d)});
-renderMessages();
+
+function buka(id,tombol) {
+
+    document.querySelectorAll('.section')
+        .forEach(section => {
+            section.classList.remove('active');
+        });
+
+    document.getElementById(id).classList.add('active');
+
+    document.querySelectorAll('.menu button')
+        .forEach(button => {
+            button.classList.remove('active');
+        });
+
+    tombol.classList.add('active');
+
+    document.getElementById('sidebar')
+        .classList.remove('open');
+
+    window.scrollTo(0,0);
 }
-function renderMessages(){const root=$('#messages');root.replaceChildren();if(!messages.length){root.append(el('p','Belum ada pesan konsultasi.','muted'));return}messages.slice().reverse().forEach(m=>{const d=el('div',undefined,'row');const a=el('div');a.append(el('strong',m.subject),el('p',m.message,'muted'),el('small',m.topic+' · '+m.date,'muted'));d.append(a);root.append(d)})}
-function go(page){const target=$('#page-'+page);if(!target)return;$$('.page').forEach(x=>x.classList.toggle('active',x===target));$$('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===page));$('#title').textContent=({dashboard:'Dashboard',profil:'Profil Santri',absensi:'Absensi',akademik:'Nilai Akademik',kegiatan:'Kegiatan',keuangan:'Keuangan',pengumuman:'Pengumuman',konsultasi:'Konsultasi',prestasi:'Prestasi',pelanggaran:'Pelanggaran'})[page];$('#side').classList.remove('open');window.scrollTo(0,0)}
-function csv(name,rows){const data='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');const url=URL.createObjectURL(new Blob([data],{type:'text/csv;charset=utf-8'}));const a=el('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);toast('File CSV berhasil diunduh')}
-document.addEventListener('DOMContentLoaded',()=>{
-$('#date').textContent=new Intl.DateTimeFormat('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());render();
-$$('[data-page]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();go(b.dataset.page)}));
-$('#hamb').addEventListener('click',()=>$('#side').classList.toggle('open'));
-$('#closeModal').addEventListener('click',closeModal);$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
-$('#notify').addEventListener('click',()=>modal('Notifikasi','Ada 2 informasi terbaru: ujian akhir semester dimulai 7 Desember 2026 dan kunjungan wali santri pada 6 Desember 2026.'));
-$('#account').addEventListener('click',()=>modal('Akun wali santri','Nur Wahyuni · Wali Santri. Ini adalah profil akun contoh.'));
-$('[data-action="logout"]').addEventListener('click',()=>modal('Keluar','Autentikasi belum aktif pada demo ini. Untuk produksi, hubungkan ke sistem login backend.'));
-$('#attendanceFilter').addEventListener('change',e=>{const v=e.target.value;const rows=attendance.filter(r=>v==='Semua'||r[3]===v);table('#attendanceTable',['Tanggal','Kegiatan','Waktu','Status','Keterangan'],rows)});
-$('#downloadAttendance').addEventListener('click',()=>csv('absensi-santri.csv',[['Tanggal','Kegiatan','Waktu','Status','Keterangan'],...attendance]));
-$('#downloadGrades').addEventListener('click',()=>csv('nilai-santri.csv',[['Mata pelajaran','Tugas','Ujian','Nilai akhir'],...grades]));
-$('#downloadPayments').addEventListener('click',()=>csv('pembayaran-santri.csv',[['Tanggal','Keterangan','Nominal','Status'],...payments]));
-$('#printProfile').addEventListener('click',()=>window.print());
-$('#consultForm').addEventListener('submit',e=>{e.preventDefault();const f=e.currentTarget;if(!f.reportValidity())return;const d=new FormData(f);const item={topic:String(d.get('topic')).trim(),subject:String(d.get('subject')).trim(),message:String(d.get('message')).trim(),date:new Date().toLocaleString('id-ID')};if(!item.topic||!item.subject||!item.message||item.subject.length>90||item.message.length>1000){toast('Periksa kembali isian.');return}messages.push(item);try{localStorage.setItem('ws-messages',JSON.stringify(messages))}catch{}renderMessages();f.reset();toast('Pesan tersimpan lokal, belum dikirim ke pengurus.')});
+
+function toggleMenu() {
+    document.getElementById('sidebar')
+        .classList.toggle('open');
+}
+
+document.getElementById('formKonsultasi')
+.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    alert('Pesan berhasil disiapkan. Ini masih simulasi, belum dikirim ke server.');
+
+    this.reset();
 });
+
 </script>
+
 </body>
 </html>
